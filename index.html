@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MycoBrick — Біопакування та екопанелі з міцелію | Експорт до ЄС</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --accent: #40916c;
+            --light: #f4f7f5;
+            --dark: #141a17;
+            --white: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        /* Навігація */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Перший екран (Hero) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2d6a4f 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            opacity: 0.92;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* Секції */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 20px;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #526058;
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        /* Сітка карток */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-top: 4px solid var(--accent);
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+        .price-tag {
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            background: #e8f5ee;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Блок міжнародного ринку */
+        .market-box {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .market-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        /* Переваги */
+        .adv-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .adv-item {
+            background: #e9f2ed;
+            padding: 22px;
+            border-radius: 10px;
+        }
+        .adv-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Форма зворотного зв'язку */
+        .contact-wrapper {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 14px;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5ce;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        #form-status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #d8f3dc;
+            color: #1b4332;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+
+        /* Підвал */
+        footer {
+            background: var(--dark);
+            color: #cfd8d3;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 40px;
+            font-size: 0.95rem;
+        }
+        footer a {
+            color: #74c69d;
+            text-decoration: none;
+        }
+        .edu-note {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #95a59c;
+        }
+
+        /* Адаптація під смартфон */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.9rem; }
+            .nav-container { flex-direction: column; gap: 10px; }
+            nav { justify-content: center; gap: 14px; }
+            .market-box, .contact-wrapper { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Myco<span>Brick</span></a>
+            <nav>
+                <a href="#products">Продукція</a>
+                <a href="#market">Міжнародний ринок</a>
+                <a href="#advantages">Переваги</a>
+                <a href="#contact">Запит пропозиції</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="badge">Sustainable B2B Export • Ukraine → EU</div>
+            <h1>Вирощуємо заміну пінопласту з грибного міцелію</h1>
+            <p><strong>MycoBrick</strong> — українська біотехнологічна компанія, що виробляє 100% біорозкладне захисне пакування та акустичні панелі з агровідходів і міцелію для європейських брендів.</p>
+            <a href="#contact" class="btn">Запросити експортний прайс</a>
+        </div>
+    </div>
+
+    <section id="products">
+        <h2>Продукція для міжнародного ринку</h2>
+        <p class="subtitle">Виготовляємо індивідуальні форми під габарити товару замовника за 14 днів.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>MycoPack Protective</h3>
+                <p>Ударостійкі захисні ложементи для транспортування електроніки, скляної косметики та винних пляшок. Повністю розкладаються в ґрунті за 45 днів.</p>
+                <span class="price-tag">Від €1.40 / од. (MOQ 500 шт.)</span>
+            </div>
+            <div class="card">
+                <h3>MycoAcoustic Panels</h3>
+                <p>Дизайнерські звукопоглинальні стінові панелі для еко-офісів, готелів та архітектурних студій. Не підтримують горіння (клас B-s1, d0).</p>
+                <span class="price-tag">Від €38.00 / м²</span>
+            </div>
+            <div class="card">
+                <h3>Custom R&D Moulding</h3>
+                <p>Розробка 3D-матриці та тестової партії біопакування під унікальний продукт клієнта для сертифікації за стандартами ЄС.</p>
+                <span class="price-tag">Тестовий бокс — €190</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="market">
+        <h2>Цільовий ринок та умови співпраці</h2>
+        <p class="subtitle">Прямий експорт з виробничого хабу на заході України до логістичних центрів Європейського Союзу.</p>
+        <div class="market-box">
+            <div class="market-item">
+                <strong>🌍 Країни цільового ринку</strong>
+                <p>Німеччина, Данія, Швеція та Нідерланди (сегмент B2B: виробники органічної косметики, дизайнери інтер'єрів, e-commerce).</p>
+            </div>
+            <div class="market-item">
+                <strong>💬 Мова спілкування</strong>
+                <p>Англійська (основна мова контрактів та підтримки) та німецька (супровід клієнтів у регіоні DACH).</p>
+            </div>
+            <div class="market-item">
+                <strong>🚢 Умови поставки (Incoterms)</strong>
+                <p>FCA Львів або DAP Берлін / Гамбург. Повний пакет експортних документів EUR.1 для безмитного ввезення в ЄС.</p>
+            </div>
+            <div class="market-item">
+                <strong>💳 Умови оплати</strong>
+                <p>SEPA / SWIFT переказ у EUR. Передплата 50% при запуску партії у вирощування, 50% перед відвантаженням.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <h2>Чому європейський бізнес обирає MycoBrick</h2>
+        <p class="subtitle">Відповідність директиві ЄС щодо зменшення пластикових відходів (PPWR).</p>
+        <div class="adv-list">
+            <div class="adv-item">
+                <h4>🌱 Нульовий вуглецевий слід</h4>
+                <p>Виробництво не потребує нафтопродуктів і поглинає CO₂ під час росту міцелію.</p>
+            </div>
+            <div class="adv-item">
+                <h4>💶 На 25% дешевше за аналоги в ЄС</h4>
+                <p>Завдяки локальній українській сировині (конопляна костриця та лушпиння соняшнику).</p>
+            </div>
+            <div class="adv-item">
+                <h4>🛡️ Висока міцність та вологостійкість</h4>
+                <p>За амортизаційними властивостями не поступається спіненому полістиролу (EPS).</p>
+            </div>
+            <div class="adv-item">
+                <h4>⚡ Швидка логістика</h4>
+                <p>Доставка автомобільним транспортом до Німеччини чи Данії займає 3–5 робочих днів.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Запит комерційної пропозиції</h2>
+        <p class="subtitle">Залиште контакти — надішлемо каталог, сертифікати та розрахунок доставки протягом 24 годин.</p>
+        <div class="contact-wrapper">
+            <form id="b2b-form">
+                <div class="form-group">
+                    <label for="company">Назва компанії та країна</label>
+                    <input type="text" id="company" placeholder="Наприклад: Nordic Eco GmbH, Німеччина" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Корпоративний Email</label>
+                    <input type="email" id="email" placeholder="buyer@company.de" required>
+                </div>
+                <div class="form-group">
+                    <label for="interest">Що вас цікавить?</label>
+                    <select id="interest">
+                        <option value="packaging">Захисне біопакування (MycoPack)</option>
+                        <option value="panels">Акустичні екопанелі (MycoAcoustic)</option>
+                        <option value="sample">Замовити набір зразків (Sample Box)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Коментар або обсяг партії</label>
+                    <textarea id="message" rows="3" placeholder="Опишіть габарити товару або орієнтовну кількість..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-accent" style="width: 100%;">Надіслати запит на співпрацю</button>
+                <div id="form-status">Дякуємо! Ваш запит прийнято. Менеджер експортного відділу зв'яжеться з вами найближчим часом.</div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© Зайцев Владислав, 2026 | Контактний e-mail: <a href="mailto:wisewof@gmail.com">wisewof@gmail.com</a></p>
+        <p class="edu-note">Навчальний демонстраційний сайт</p>
+    </footer>
+
+    <script>
+        document.getElementById('b2b-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-status').style.display = 'block';
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
